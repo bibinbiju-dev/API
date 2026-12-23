@@ -10,30 +10,30 @@ const router = require("./Router/route");
 // config
 require("./Config/db");
 // create server using express
-const bookServer = express();
+const userServer = express();
 
 // use cors
-bookServer.use(cors());
+userServer.use(cors());
 
 // middleware-application specific middleware
-bookServer.use(express.json());
+userServer.use(express.json());
 
 // use routes
-bookServer.use(router);
+userServer.use(router);
 
 // setup a  port number
 
 const PORT = process.env.PORT;
 
-bookServer.listen(PORT, () => {
+userServer.listen(PORT, () => {
   console.log(` server started running at PORT:${PORT}`);
 });
 
 // resolve api (get request to https://localhost:4000)
-bookServer.get("/", (req, res) => {
+userServer.get("/", (req, res) => {
   res.status(200).send("<h1> server started running...</h1>");
 });
 // resolve api  (get request to http://localhost:4000)
-bookServer.post("/", (req, res) => {
+userServer.post("/", (req, res) => {
   res.status(200).send("Post Request");
 });
